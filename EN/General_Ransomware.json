@@ -1,0 +1,24 @@
+{
+  "severity": 3,
+  "tlp": 2,
+  "pap": 2,
+  "tags": ["IR", "Ransomware", "Malware", "creator:sudo3rs", "version:v1"],
+  "name": "Ransomware",
+  "titlePrefix": "IR",
+  "description": "Creator: sudo3rs • Version: v1\n\nRespond to suspected or confirmed ransomware activity.",
+  "metrics": {},
+  "customFields": {
+    "VariantOrNote": "",
+    "InitialAccessVector": "",
+    "AffectedHosts": "",
+    "PeakEncryptionTime": ""
+  },
+  "tasks": [
+    { "order": 0, "group": "Identification", "title": "Scope and confirm", "description": "- Identify encrypted hosts, ransom note, extensions.\n- Determine initial access & privilege escalation.\n- Preserve volatile data & key forensic artefacts." },
+    { "order": 1, "group": "Containment", "title": "Isolate & limit spread", "description": "- Isolate infected hosts; segment networks.\n- Disable SMB where possible; block C2/droppers.\n- Secure backups; snapshot critical systems." },
+    { "order": 2, "group": "Eradication", "title": "Remove malware & persistence", "description": "- Kill malicious processes; delete scheduled tasks/services.\n- Remove backdoors; rotate credentials; patch exploited vulns." },
+    { "order": 3, "group": "Recovery", "title": "Restore & validate", "description": "- Restore from clean backups; verify integrity.\n- Monitor for re-encryption attempts; re-enable services gradually." },
+    { "order": 4, "group": "Aftermath", "title": "Closeout", "description": "- Notify stakeholders/LE as required.\n- Share IOCs; update detections and hardening baselines." }
+  ],
+  "status": "Ok"
+}
