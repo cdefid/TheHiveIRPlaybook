@@ -1,0 +1,24 @@
+{
+  "severity": 2,
+  "tlp": 2,
+  "pap": 2,
+  "tags": ["IR", "Phishing", "Email", "creator:sudo3rs", "version:v1"],
+  "name": "Phishing",
+  "titlePrefix": "IR",
+  "description": "Creator: sudo3rs • Version: v1\n\nInvestigate and respond to a suspected phishing email campaign.",
+  "metrics": {},
+  "customFields": {
+    "Reporter": "",
+    "UserImpacted": "",
+    "MailPlatform": "M365/Gmail/Other",
+    "CampaignID": ""
+  },
+  "tasks": [
+    { "order": 0, "group": "Identification", "title": "Triage the report", "description": "- Collect original email (EML), headers, body, links, attachments.\n- Verify if user clicked, replied, entered creds, opened attachment.\n- Extract and enrich IOCs (domains, URLs, IPs, hashes)." },
+    { "order": 1, "group": "Containment", "title": "Contain email threat", "description": "- Block sender/domain/IP/URL at email gateway & proxy.\n- Detonate attachment safely; block malicious hashes.\n- If user interacted: reset password, revoke sessions/tokens, check OAuth consents, isolate endpoint if needed." },
+    { "order": 2, "group": "Eradication", "title": "Purge and clean up", "description": "- Search & purge related messages (e.g., M365 eDiscovery/purge).\n- Remove suspicious inbox rules/forwarding & malicious add-ins.\n- Close exposed public links/sharing if present." },
+    { "order": 3, "group": "Recovery", "title": "Restore normal operations", "description": "- Validate user access; monitor for repeated logins from new locations.\n- Notify affected users with guidance and awareness tips." },
+    { "order": 4, "group": "Aftermath", "title": "Lessons learned & detections", "description": "- Add SIEM detections (subject patterns, sender anomalies, URL categories).\n- Update email gateway rules and user awareness materials." }
+  ],
+  "status": "Ok"
+}
